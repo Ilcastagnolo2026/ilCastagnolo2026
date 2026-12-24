@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ristorante Pizzeria Il Castagnolo</title>
+<meta name="description" content="Castagnolo: pizza a lievitazione di 72 ore, forno a legna e farine macinate a pietra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="Images/Favicon.png">
+</head>
+<body>
+
+<div id="pre" aria-hidden="true"><div class="logo" id="preLogo"></div><div class="bar"><i></i></div></div>
+<div id="cur"></div>
+<div id="prog" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="#home" class="brand">CASTAGNOLO</a>
+  <div class="links">
+    <a href="#home">Home</a><a href="#storia">La Storia</a><a href="#menu">Il Menu</a>
+    <a href="#galleria">Galleria</a><a href="#recensioni">Recensioni</a><a href="#contatti">Contatti</a>
+   <!-- <button class="btn" data-book>Prenota un Tavolo</button> -->
+  </div>
+  <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><i></i><i></i></button>
+</nav>
+<div id="mob" aria-hidden="true">
+  <a href="#home">Home</a><a href="#storia">La Storia</a><a href="#menu">Il Menu</a>
+  <a href="#galleria">Galleria</a><a href="#recensioni">Recensioni</a><a href="#contatti">Contatti</a>
+  <!--<button class="btn" data-book style="align-self:flex-start;margin-top:1rem">Prenota un Tavolo</button>-->
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="bg" id="heroBg" role="img" aria-label="Pizza appena sfornata"></div>
+  <h1 aria-label="Castagnolo"><span class="mask"><span class="hl">Il</span></span><span class="mask"><span class="hl it">Castagnolo</span></span></h1>
+  <div class="row">
+    <p>Il calore della famiglia, i sapori della nostra terra.</p>
+    <!--<button class="btn magnetic" data-book>Prenota un Tavolo</button>-->
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+
+<section class="about" id="storia">
+  <div class="txt">
+    <h2 class="reveal">Tradizione,<br>passione, famiglia e territorio.</h2>
+    <p class="sub reveal">Una storia che nasce dall'amore per le nostre radici, dalla passione per la cucina e dal piacere di accogliere ogni ospite come a casa.</p>
+    <p class="sub reveal">Al Castagnolo portiamo in tavola i sapori autentici della tradizione, valorizzando le materie prime, i prodotti del territorio e la genuinità della cucina.</p>
+    <p class="sub reveal">Ogni piatto racconta la nostra storia, il legame con la nostra terra e l'amore per le cose fatte con cura.</p>
+    <dl class="stats reveal"><div><dt data-n="100">0</dt><dd>% passione</dd></div><div><dt data-n="1">0</dt><dd>grande famiglia</dd></div><div><dt data-n="365">0</dt><dd>giorni di accoglienza</dd></div></dl>
+  </div>
+  <div class="collage">
+    <img class="a" data-speed="-60" loading="lazy" alt="Un piatto della cucina tradizionale" src="Images/Lastoria1.jpeg">
+    <img class="b" data-speed="50" loading="lazy" alt="Atmosfera accogliente del ristorante" src="Images/Lastoria2.jpeg">
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <header>
+    <h2 class="reveal">Il Menu</h2>
+    <p class="sub reveal">Scegli una categoria. I prezzi sono in euro, coperto non incluso.</p>
+  </header>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="hint" id="hint" aria-hidden="true">Scorri le categorie <svg viewBox="0 0 38 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h35M31 1l5 5-5 5"/></svg></div>
+  <div class="dishes" id="dishes" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section id="galleria">
+  <h2 class="reveal">Galleria</h2>
+  <div class="gal-grid" id="gal"></div>
+</section>
+
+<section class="rev" id="recensioni">
+  <h2 class="reveal">Dicono di noi</h2>
+  <div class="slides" id="slides"></div>
+  <div class="dots" id="dots"></div>
+</section>
+</main>
+
+<footer id="contatti">
+  <div class="fgrid">
+    <div>
+      <h3>Orari</h3>
+      <ul><li>mer<span>18:30 – 22:00</span></li><li>gio<span>18:30 – 22:00</span></li><li>ven<span>12:00 - 14:30 / 18:30 – 22:00</span></li><li>sab<span>12:00 - 14:30 / 18:30 – 22:00</span></li><li>ven<span>12:00 - 15:00 / 18:30 – 22:00</span></li></ul>
+      <div class="social"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Facebook">Facebook</a></div>
+    </div>
+    <div>
+      <h3>Dove siamo</h3>
+      <p>Località Deria<br>Paspardo (BS)<br>+39 374 020 8847<br>ilcastagnolo2026@gmail.com</p>
+      <a class="map" href="https://maps.google.com/?q=Pian+Camuno" target="_blank" rel="noopener" aria-label="Apri la mappa"><span>Apri in Maps</span></a>
+    </div>
+    <div>
+      <h3>Prenota</h3>
+      <p>Chiamaci o scrivici, rispondiamo tutti i giorni dalle 10:00 alle 22:00.</p>
+      <p style="margin:1rem 0 1.5rem"><a href="tel:++393740208847">+39 374 020 8847</a></p>
+      <a href="tel:+393740208847"><button class="btn" data-book>Prenota un Tavolo</button></a>
+    </div>
+  </div>
+  <div class="copy"><span>© 2026 Castagnolo. Progetto dimostrativo.</span><span>P.IVA 00000000000</span></div>
+</footer>
+
+<div id="lb" role="dialog" aria-label="Galleria ingrandita"><button class="x" aria-label="Chiudi">×</button><button class="p" aria-label="Precedente">‹</button><img alt=""><button class="n" aria-label="Successiva">›</button></div>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <button class="x" aria-label="Chiudi">×</button>
+    <div id="bookForm">
+      <h2 id="mt">Prenota un tavolo</h2>
+      <p class="sub" style="margin-bottom:1.5rem">Ti confermiamo entro un'ora. Per gruppi oltre 12 persone chiamaci.</p>
+      <form id="full">
+        <label>Nome e cognome<input required></label>
+        <div class="f2"><label>Data<input type="date" required></label><label>Orario<select><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></label></div>
+        <div class="f2"><label>Persone<input type="number" min="1" max="12" value="2" required></label><label>Email<input type="email" required></label></div>
+        <button class="btn" type="submit">Invia la richiesta</button>
+      </form>
+    </div>
+    <div class="ok" id="ok"><h3>Richiesta inviata</h3><p class="sub" style="margin:1rem auto 1.5rem">Questa è una simulazione: nessun dato è stato inviato.</p><button class="btn ghost" data-close>Chiudi</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
