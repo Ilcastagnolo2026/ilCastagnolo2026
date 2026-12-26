@@ -136,17 +136,16 @@ const WORDS = [
 ];
 
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
-gsap.registerPlugin(ScrollTrigger);
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DESK = matchMedia('(min-width:901px) and (hover:hover)'); /* effetti extra solo su computer */
 
-/* ===== MARQUEE ===== */
+/* MARQUEE */
 $('#track').innerHTML = Array(8).fill(WORDS.map(w => `<span>${w} ✦</span>`).join('')).join('');
 
-/* ===== MENU: tab con transizione ===== */
+/* MENU */
 const tabs = $('#tabs'), list = $('#dishes');
 function renderMenu(cat) {
-  list.innerHTML = MENU[cat].map(d => `<article class="dish"><div class="top"><h3>${d[0]}</h3><span class="price">€ ${d[2]}</span></div><p>${d[1]}</p>${d[3].map(b => `<span class="badge">${b}</span>`).join('')}</article>`).join('');
-  gsap.from('.dish', { y: 24, opacity: 0, stagger: .07, duration: .6, ease: 'power3.out' });
+  list.innerHTML = MENU[cat].map((d, i) => `<article class="dish" style="animation-delay:${Math.min(i * 40, 400)}ms"><div class="top"><h3>${d[0]}</h3><span class="price">€ ${d[2]}</span></div><p>${d[1]}</p>${d[3].map(b => `<span class="badge">${b}</span>`).join('')}</article>`).join('');
 }
 Object.keys(MENU).forEach((c, i) => {
   const b = document.createElement('button'); b.className = 'tab'; b.role = 'tab'; b.textContent = c; b.setAttribute('aria-selected', i == 0);
@@ -156,117 +155,109 @@ Object.keys(MENU).forEach((c, i) => {
 renderMenu(Object.keys(MENU)[0]);
 tabs.addEventListener('scroll', () => { if (tabs.scrollLeft > 8) $('#hint').classList.add('off') }, { passive: true });
 
-/* ===== GALLERIA + LIGHTBOX ===== */
-
-$('#gal').innerHTML = GAL.map((g, i) => `
-  <figure data-i="${i}">
-    <img loading="lazy" src="${U(g[0], 900)}" alt="${g[1]}">
-  </figure>
-`).join('');
-
+/* GALLERIA + LIGHTBOX */
+$('#gal').innerHTML = GAL.map((g, i) => `<figure data-i="${i}"><img src="${U(g[0], 900)}" alt="${g[1]} - Ristorante Pizzeria Il Castagnolo"></figure>`).join('');
 const lb = $('#lb'), lbi = $('img', lb);
 let cur = 0;
-
-const show = i => {
-  cur = (i + GAL.length) % GAL.length;
-  lbi.src = U(GAL[cur][0], 1800);
-  lbi.alt = GAL[cur][1];
-};
-
-$$('#gal figure').forEach(f => f.onclick = () => {
-  show(+f.dataset.i);
-  lb.classList.add('open');
-  gsap.from(lbi, {
-    scale: .92,
-    opacity: 0,
-    duration: .5
-  });
-});
-
+const show = i => { cur = (i + GAL.length) % GAL.length; lbi.src = U(GAL[cur][0], 1800); lbi.alt = GAL[cur][1] };
+$$('#gal figure').forEach(f => f.onclick = () => { show(+f.dataset.i); lb.classList.add('open') });
 $('.x', lb).onclick = () => lb.classList.remove('open');
-
 $('.p', lb).onclick = () => show(cur - 1);
 $('.n', lb).onclick = () => show(cur + 1);
+lb.onclick = e => { if (e.target === lb) lb.classList.remove('open') };
 
-lb.onclick = e => {
-  if (e.target === lb) lb.classList.remove('open');
-};
-
-/* ===== CAROSELLO ===== */
+/* CAROSELLO */
 const sl = $('#slides'), dots = $('#dots'); let ri = 0, rt;
 sl.innerHTML = REV.map(r => `<div class="slide"><blockquote>“${r[0]}”</blockquote><cite>${r[1]}</cite></div>`).join('');
 REV.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Recensione ' + (i + 1)); b.onclick = () => go(i); dots.append(b) });
 function go(i) { ri = i; sl.style.transform = `translateX(-${i * 100}%)`; $$('button', dots).forEach((b, j) => b.classList.toggle('on', j === i)); clearInterval(rt); rt = setInterval(() => go((ri + 1) % REV.length), 6000) }
 go(0);
 
-/* ===== NAVBAR E MENU MOBILE ===== */
+/* MENU MOBILE */
 const nav = $('#nav'), burger = $('#burger'), mob = $('#mob'); let mobOpen = false;
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
 function toggleMob(force) {
-  mobOpen = force ?? !mobOpen; burger.classList.toggle('open', mobOpen); nav.classList.toggle('menu-open', mobOpen); burger.setAttribute('aria-expanded', mobOpen); mob.setAttribute('aria-hidden', !mobOpen);
+  mobOpen = force ?? !mobOpen;
+  [burger, mob].forEach(el => el.classList.toggle('open', mobOpen));
+  nav.classList.toggle('menu-open', mobOpen);
+  burger.setAttribute('aria-expanded', mobOpen); mob.setAttribute('aria-hidden', !mobOpen);
   document.body.style.overflow = mobOpen ? 'hidden' : '';
-  if (mobOpen) { gsap.set(mob, { visibility: 'visible' }); gsap.fromTo(mob, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .7, ease: 'power4.inOut' }); gsap.from('#mob>*', { y: 50, opacity: 0, stagger: .06, delay: .25, duration: .6 }) }
-  else gsap.to(mob, { clipPath: 'inset(100% 0 0 0)', duration: .6, ease: 'power4.inOut', onComplete: () => gsap.set(mob, { visibility: 'hidden' }) });
 }
 burger.onclick = () => toggleMob();
-/* Navigazione: chiude il menu mobile e poi scorre alla sezione */
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const t = $(a.getAttribute('href')); if (!t) return;
+  const t = a.getAttribute('href').length > 1 && $(a.getAttribute('href')); if (!t) return;
   e.preventDefault();
-  const wasOpen = mobOpen; if (wasOpen) toggleMob(false);
-  setTimeout(() => t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }), wasOpen ? 450 : 0);
+  if (mobOpen) toggleMob(false);
+  requestAnimationFrame(() => t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }));
 }));
-addEventListener('keydown', e => { if (e.key === 'Escape' && mobOpen) toggleMob(false) });
-/* Voce attiva nella navbar */
-['home', 'storia', 'menu', 'galleria', 'recensioni', 'contatti'].forEach(id => {
-  ScrollTrigger.create({ trigger: '#' + id, start: 'top 50%', end: 'bottom 50%', onToggle: s => $$('.links a[href="#' + id + '"]').forEach(a => a.classList.toggle('active', s.isActive)) });
-});
+addEventListener('keydown', e => { if (e.key === 'Escape') { toggleMob(false); lb.classList.remove('open') } });
+matchMedia('(min-width:901px)').addEventListener('change', () => toggleMob(false));
 
-/* ===== CURSORE PERSONALIZZATO ===== */
-const c = $('#cur');
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  const mx = gsap.quickTo(c, 'x', { duration: .25, ease: 'power3' }), my = gsap.quickTo(c, 'y', { duration: .25, ease: 'power3' });
-  addEventListener('mousemove', e => { mx(e.clientX); my(e.clientY) });
-  document.addEventListener('mouseover', e => c.classList.toggle('big', !!e.target.closest('a,button,.tab,#gal figure,input,select')));
-}
-
-/* ===== BOTTONE MAGNETICO ===== */
-$$('.magnetic').forEach(b => {
-  b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4 }) });
-  b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' }));
-});
-
-/* ===== ANIMAZIONI ALLO SCROLL (reversibili) ===== */
-function initScroll() {
-  gsap.to('#heroBg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  $$('.reveal').forEach(el => gsap.fromTo(el, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play reverse play reverse' } }));
+/* SCROLL: navbar, barra di avanzamento, voce attiva, parallasse */
+const SEZ = ['home', 'storia', 'menu', 'galleria', 'recensioni', 'contatti'];
+function onScroll() {
+  nav.classList.toggle('scrolled', scrollY > 60);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#prog').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  let on = SEZ[0];
+  SEZ.forEach(id => { if ($('#' + id).getBoundingClientRect().top < innerHeight / 2) on = id });
+  if (max > 0 && scrollY >= max - 2) on = 'contatti';
+  $$('.links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + on));
+  const par = DESK.matches && !RM;
+  $('#heroBg').style.transform = par && scrollY < innerHeight ? `translateY(${scrollY * .1}px)` : '';
   $$('.collage img').forEach(img => {
-    gsap.fromTo(img, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'power4.out', scrollTrigger: { trigger: img, start: 'top 85%', toggleActions: 'play reverse play reverse' } });
-    gsap.to(img, { y: +img.dataset.speed, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: true } });
+    const r = img.parentElement.getBoundingClientRect();
+    const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+    img.style.translate = par ? `0 ${-p * img.dataset.speed}px` : '';
   });
-  $$('#gal figure').forEach((f, i) => gsap.fromTo(f, { clipPath: 'inset(0 0 100% 0)', y: 40 }, { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 92%', toggleActions: 'play reverse play reverse' } }));
-  gsap.from('.fgrid>div', { y: 60, opacity: 0, stagger: .15, duration: 1, scrollTrigger: { trigger: 'footer', start: 'top 80%', toggleActions: 'play reverse play reverse' } });
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+
+/* CURSORE */
+const c = $('#cur');
+addEventListener('mousemove', e => { c.style.transform = `translate(${e.clientX}px,${e.clientY}px)` });
+document.addEventListener('mouseover', e => c.classList.toggle('big', !!e.target.closest('a,button,#gal figure,input,select')));
+
+/* COMPARSA ALLO SCROLL: una volta sola, poi resta visibile */
+function initReveal() {
+  if (RM || !DESK.matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.matches('.stats')) conta();
+  }), { threshold: .05 });
+  $$('.reveal, .collage img, #gal figure, .fgrid>div').forEach(el => { el.classList.add('rv'); io.observe(el) });
+}
+$$('.stats dt').forEach(el => el.textContent = el.dataset.n);
+function conta() {
+  const t0 = performance.now();
+  requestAnimationFrame(function f(t) {
+    const p = Math.max(0, Math.min(1, (t - t0) / 1500));
+    $$('.stats dt').forEach(el => el.textContent = Math.round(el.dataset.n * p));
+    if (p < 1) requestAnimationFrame(f);
+  });
 }
 
-/* ===== PROGRESSO SCROLL E CONTATORI ===== */
-gsap.to('#prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
-$$('.stats dt').forEach(el => { const o = { v: 0 }; ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: +el.dataset.n, duration: 2, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) }) }) });
-/* ===== TITOLO HERO LETTERA PER LETTERA ===== */
-$$('.hl').forEach(h => { h.setAttribute('aria-hidden', 'true'); h.innerHTML = [...h.textContent].map(l => l === ' ' ? ' ' : `<span class="ch">${l}</span>`).join('') });
+/* TITOLO HERO lettera per lettera */
+let n = 0;
+$$('.hl').forEach(h => { h.setAttribute('aria-hidden', 'true'); h.innerHTML = [...h.textContent].map(l => `<span class="ch" style="animation-delay:${n++ * 40}ms">${l}</span>`).join('') });
 
-/* ===== PRELOADER + INTRO HERO ===== */
-const pl = $('#preLogo');
-pl.innerHTML = [...'CASTAGNOLO'].map(l => `<span style="display:inline-block">${l}</span>`).join('');
-const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-if (RM) { $('#pre').remove(); initScroll() }
-else {
-  document.body.style.overflow = 'hidden';
-  tl.from('#preLogo span', { yPercent: 110, opacity: 0, stagger: .06, duration: .8 })
-    .to('#pre .bar i', { scaleX: 1, duration: 1, ease: 'power2.inOut' }, '-=.3')
-    .to('#pre', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'power4.inOut' }, '+=.15')
-    .set('#pre', { display: 'none' })
-    .from('.ch', { yPercent: 120, rotate: 6, duration: 1.1, stagger: .04, ease: 'power4.out' }, '-=.5')
-    .from('.hero .row>*', { y: 30, opacity: 0, stagger: .15, duration: .9 }, '-=.7')
-    .from('nav', { y: -40, opacity: 0, duration: .8 }, '-=.8')
-    .add(() => { document.body.style.overflow = ''; initScroll() });
+/* PRELOADER: la pagina si apre quando le foto sono caricate (massimo 10 secondi) */
+$('#preLogo').textContent = 'CASTAGNOLO';
+document.body.style.overflow = 'hidden';
+const FOTO = ['Images/Header-homepage.png', 'Images/Lastoria1.jpeg', 'Images/Lastoria2.jpeg', ...GAL.map(g => U(g[0], 900))];
+let fatte = 0, aperta = false;
+const carica = src => new Promise(ok => {
+  const im = new Image();
+  im.onload = im.onerror = () => { $('#pre .bar i').style.transform = `scaleX(${++fatte / FOTO.length})`; ok() };
+  im.src = src;
+});
+function apri() {
+  if (aperta) return; aperta = true;
+  $('#pre').classList.add('via');
+  document.body.classList.add('pronto');
+  document.body.style.overflow = '';
+  initReveal(); onScroll();
 }
+Promise.all(FOTO.map(carica)).then(apri);
+setTimeout(apri, 10000);

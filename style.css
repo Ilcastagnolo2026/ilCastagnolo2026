@@ -1179,3 +1179,26 @@ nav.menu-open {
     animation: none
   }
 }
+/* ===== 17. ANIMAZIONI (solo CSS) ===== */
+#pre{transition:opacity .6s,visibility .6s;animation:salvagente 0s 12s forwards}
+#pre.via{opacity:0;visibility:hidden}
+#pre .bar i{transition:transform .3s}
+@keyframes salvagente{to{visibility:hidden}}
+@keyframes su{from{opacity:0;transform:translateY(24px)}}
+@keyframes zoom{from{opacity:0;transform:scale(.94)}}
+.dish{animation:su .5s ease-out backwards}
+#lb.open img{animation:zoom .4s ease-out}
+.mask{padding-bottom:.08em}
+#mob{transition:clip-path .5s ease,visibility 0s .5s}
+#mob.open{clip-path:inset(0);visibility:visible;transition:clip-path .5s ease}
+#cur{transition:width .3s,height .3s,margin .3s,background .3s,transform .12s ease-out}
+@media(min-width:901px){
+  .pronto .ch{animation:su .9s cubic-bezier(.2,.7,.2,1) backwards}
+  .pronto .hero .row{animation:su .9s .5s backwards}
+  .rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+  .rv.in{opacity:1;transform:none}
+}
+@media(max-width:900px){.grain{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}#pre{animation-duration:0s!important}.track,.grain{animation:none!important}}
+
+.mappa{display:block;width:100%;height:260px;margin:1.5rem 0 .8rem;border:1px solid var(--line);border-radius:var(--r-md)}
