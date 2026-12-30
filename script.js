@@ -5,6 +5,19 @@ const U = (id, w = 1000) => {
 };
 
 const MENU = {
+
+  "Il Castagnolo - Cenone Ultimo dell'Anno 2026": [
+    ["Prezzo Fisso per il cenone", "a persona", "70", []],
+    ["Tartare di tonno e gel al melograno", "Antipasto", "", []],
+    ["Flan di zucca con fonduta di formagella", "Antipasto", "", []],
+    ["Selezione di salumi nazionali con cestino allo zola mascarpone e noci", "Antipasto", "", []],
+    ["Ravioli al coregone e caprino profumati al cedro e olio Evo di Vallecamonica o Lago d'Iseo", "Primi piatti", "", []],
+    ["Risotto mele Strachitunt e porri", "Primi piatti", "", []],
+    ["Medaglione di filetto di maialino cottura lenta con il suo fondo ad accompagnare millefoglie di patata allo zafferano", "Secondi piatti", "", []],
+    ["Branzino al forno con giardino d'inverno", "Secondi piatti", "", []],
+    ["Del buon augurio", "Dolce", "", []],
+  ],
+
   "Antipasti": [
     ["Tagliere del Castagnolo", "Selezione di salumi e formaggi nostrani con giardiniera home made (7,9,12)", "11", ["Per persona"]],
     ["Lingua bagnetto e prezzemolo", "Terra · (4,6,7,8,9,12)", "13", []],
@@ -114,10 +127,11 @@ const MENU = {
     ["Grappa Riserva", "Distillato", "4", []],
     ["Amari classici", "Selezione di amari", "3,50", []]
   ]
+
 };
 const GAL = [
-  ["Images/Galleria2.jpg", "Piatto della cucina tradizionale"],
-  ["Images/Galleria1.jpg", "Specialità della casa"],
+  ["Images/Galleria2.jpeg", "Piatto della cucina tradizionale"],
+  ["Images/Galleria1.jpeg", "Specialità della casa"],
   ["Images/Galleria3.jpg", "Sala del ristorante"],
   ["Images/Galleria5.jpg", "Atmosfera del locale"],
   ["Images/Galleria4.jpg", "Sapori del territorio"]
